@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background-color: rgba(41, 41, 179, 0.911);
+        }
+        h1{
+            text-align: center;
+            background-color: aliceblue;
+            padding-top: -50px;
+            margin-top: 30px;
+        }
+        table{
+            border-collapse: collapse;
+            border-radius: 50px;
+            
+        }
+        table, th, td {
+            border: 1px solid black;
+            padding: 10px;
+            border-width: 2;
+            text-align: center;
+        }
+        table, th{
+            text-align: left;
+            
+        }
+        
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>STUDENT FORM</h1>
+
+    <table class="table table-layout: fixed" id="myTable">
+        <tr>
+            <th>Name</th>
+            <td><input type="text" id="name" class="form-control border-dark"></td>
+        </tr>
+
+        <tr>
+            <th>Age</th>
+            <td><input type="number" id="age" class="form-control border-dark"></td>
+        </tr>
+
+        <tr>
+            <th>Gender</th>
+            <td>
+                <input class="form-check-input border-dark"  type="radio" name="gender" value="Male"> Male
+                <input class="form-check-input border-dark" type="radio" name="gender" value="Female"> Female
+            </td>
+        </tr>
+
+        <tr>
+            <th>Course</th>
+            <td>
+                <select class="form-select border-dark" id="course">
+                    <option value="">Select Course</option>
+                    <option>JavaScript</option>
+                    <option>HTML</option>
+                    <option>CSS</option>
+                    <option>Bootstrap</option>
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <th>Email</th>
+            <td><input type="email" id="email" class="form-control border-dark"></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+                <button class="btn btn-info w-100" onclick="addRow()">Add New Row</button>
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+function addRow() {
+
+    // Read values
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let email = document.getElementById("email").value;
+    let course = document.getElementById("course").value;
+    let gender = document.querySelector("input[name='gender']:checked")?.value || "";
+
+    if(name==="" || age==="" || gender==="" || course==="" || email===""){
+        alert("Fill all fields");
+        return;
+    }
+    let table = document.getElementById("myTable");
+    let newRow = table.insertRow(-1);
+
+    newRow.insertCell(0).innerHTML = name;
+    newRow.insertCell(1).innerHTML = age;
+    newRow.insertCell(2).innerHTML = gender;
+    newRow.insertCell(3).innerHTML = course;
+    newRow.insertCell(4).innerHTML = email;
+    newRow.insertCell(5).innerHTML = '<button class=" delete btn btn-danger ps-3" onclick="delrow(event)">Delete</button>';
+    document.getElementById("name").value="";
+    document.getElementById("age").value="";
+    document.getElementById("email").value="";
+    document.getElementById("course").value="";
+    document.querySelectorAll("input[name='gender']").forEach(r=>r.checked=false);
+}
+function delrow(event){
+    event.target.closest("tr").remove();
+}
+</script>
+
+</body>
+</html>
